@@ -10,21 +10,21 @@ import os
 
 # Mayo edge-to-edge browns evenly and crisps without burning the
 # way butter can; 1/2-inch sourdough is sturdy enough for the fill.
-CRUST = "Spread mayo edge-to-edge on 1/2-inch sourdough,"
+CRUST = "Brush sourdough with 2 tsp mayo + 1 tsp butter,"
 
 # Grated cheese melts faster and more evenly than slices. Gruyere
 # brings the nutty pull, sharp cheddar brings the bite; the ratio
 # keeps either one from taking over.
-FILLING = "fill with 60g grated Gruyère and 40g sharp cheddar,"
+FILLING = "fill 35g aged cheddar, 30g Gruyère, 10g caramelized shallots, 1 tsp Dijon;"
 
 # Low heat plus a lid melts the middle before the crust over-browns.
 # Three minutes a side is enough for stray shreds at the rim to
 # fry into a lacy frico edge.
-COOK = "cook covered on low 3 minutes per side till cheese laces into frico,"
+COOK = "press 3.5 min at 300°F, flip, cover 2.5 min,"
 
 # A short rest lets the cheese set just enough to cut cleanly
 # instead of spilling out on the board.
-REST = "rest 1 minute, cut."
+REST = "rest 2 min, slice diagonally."
 
 LIMIT = 200
 OUTPUT_DIR = "/output"
@@ -44,7 +44,8 @@ def check(line: str) -> None:
     assert "\n" not in line, "line must not contain a newline"
     assert "\r" not in line, "line must not contain a carriage return"
     assert line.endswith("."), "line must end with a period"
-    assert line.count(".") == 1, "line must be exactly one sentence"
+    # Decimal points in timings are not sentence breaks.
+    assert line.count(". ") == 0, "line must be exactly one sentence"
 
 
 def emit(line: str) -> None:
