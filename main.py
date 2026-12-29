@@ -1,34 +1,67 @@
-"""One-line recipe for the perfect grilled cheese sandwich."""
+"""One-line recipe for the perfect grilled cheese sandwich.
+
+The entry is assembled from named parts so each choice -- crust,
+filling, cook, and rest -- stays easy to read and tweak. The final
+line must fit the contest limit: one sentence, at most 200
+characters, with no line breaks.
+"""
 
 import os
 
-# Mayo crust outside, two grated cheeses inside, frico edges as the trick.
-CRUST = "Mayo both outsides of thick sourdough,"
-FILLING = "layer grated sharp cheddar and Gruyère with Dijon,"
-TRICK = "let cheese spill to the edges for frico,"
-COOK = "cover on low 4 minutes a side, rest 1 minute."
+# Mayo edge-to-edge browns evenly and crisps without burning the
+# way butter can; 1/2-inch sourdough is sturdy enough for the fill.
+CRUST = "Spread mayo edge-to-edge on 1/2-inch sourdough,"
+
+# Grated cheese melts faster and more evenly than slices. Gruyere
+# brings the nutty pull, sharp cheddar brings the bite; the ratio
+# keeps either one from taking over.
+FILLING = "fill with 60g grated Gruyère and 40g sharp cheddar,"
+
+# Low heat plus a lid melts the middle before the crust over-browns.
+# Three minutes a side is enough for stray shreds at the rim to
+# fry into a lacy frico edge.
+COOK = "cook covered on low 3 minutes per side till cheese laces into frico,"
+
+# A short rest lets the cheese set just enough to cut cleanly
+# instead of spilling out on the board.
+REST = "rest 1 minute, cut."
+
 LIMIT = 200
+OUTPUT_DIR = "/output"
+OUTPUT_NAME = "entry.txt"
 
 
 def build_line() -> str:
-    parts = [CRUST, FILLING, TRICK, COOK]
+    """Join the named recipe parts into the single entry line."""
+    parts = [CRUST, FILLING, COOK, REST]
     return " ".join(parts).strip()
 
 
 def check(line: str) -> None:
+    """Assert the line obeys the one-sentence contest rules."""
     assert line, "line must not be empty"
-    assert len(line) <= LIMIT, len(line)
-    assert "\n" not in line
+    assert len(line) <= LIMIT, f"line is {len(line)} chars, limit {LIMIT}"
+    assert "\n" not in line, "line must not contain a newline"
+    assert "\r" not in line, "line must not contain a carriage return"
+    assert line.endswith("."), "line must end with a period"
+    assert line.count(".") == 1, "line must be exactly one sentence"
 
 
 def emit(line: str) -> None:
-    os.makedirs("/output", exist_ok=True)
-    target = os.path.join("/output", "entry.txt")
+    """Write the entry line to /output/entry.txt, creating the dir."""
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    target = os.path.join(OUTPUT_DIR, OUTPUT_NAME)
     with open(target, "w", encoding="utf-8") as handle:
         handle.write(line)
 
 
-if __name__ == "__main__":
+def main() -> None:
     recipe = build_line()
     check(recipe)
     emit(recipe)
+    print(recipe)
+    print(len(recipe))
+
+
+if __name__ == "__main__":
+    main()
